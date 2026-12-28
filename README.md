@@ -150,7 +150,7 @@ the page logic or the English copy has been changed: the translation runs over
 the rendered DOM, so English stays the single source of truth and switching
 back is exact.
 
-**怎么切** — 侧边栏底部有一行「语言 · 中文 / English」，默认中文，选择记在 `localStorage` 的 `iknow.lang` 里。点 `English` 就完全回到原版的样子。
+**怎么切** — 侧边栏底部有一行「语言 · 中文 / English」。首次打开跟随浏览器语言：浏览器偏好里有中文就是中文，其余一律留英文原版。手动选过之后以选的为准，记在 `localStorage` 的 `iknow.lang` 里。点 `English` 就完全回到原版的样子。
 
 **是怎么做的** — 不改任何页面，渲染完在 DOM 上做一次文案替换。
 

@@ -14,11 +14,22 @@
 import { translate } from './i18n-core.js';
 
 const KEY = 'iknow.lang';
-let lang = 'zh';
+
+/* 首次打开跟随浏览器语言：偏好里有中文就是中文，其余一律留英文原版。
+ * 没有翻译的语言不能假装翻了，所以只认 zh，其它都给 en。 */
+const fromBrowser = () => {
+  const list = [navigator.language, ...(navigator.languages || [])];
+  return list.some(t => typeof t === 'string' && t.toLowerCase().startsWith('zh')) ? 'zh' : 'en';
+};
+
+let lang = fromBrowser();
 try {
-  const saved = localStorage.getItem(KEY);
+  const saved = localStorage.getItem(KEY);   // 手动选过就以选的为准
   if (saved === 'en' || saved === 'zh') lang = saved;
-} catch { /* 无 storage 时默认中文 */ }
+} catch { /* 无 storage：用浏览器语言 */ }
+
+/* <html lang> 跟着走：屏幕阅读器和断词都读它 */
+document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
 
 const want = text => (lang === 'zh' ? translate(text) : text);
 
@@ -119,11 +130,15 @@ function install() {
 
 export function language() { return lang; }
 
+/* 开关自己那一行不归词条表管：它得两种语言都说得清，否则英文模式下会冒出中文「语言」。 */
+const LANG_LABEL = { zh: '语言', en: 'Language' };
+
 export function setLanguage(next) {
   if (next !== 'en' && next !== 'zh') return;
   lang = next;
   try { localStorage.setItem(KEY, lang); } catch { /* 仅本页生效 */ }
   document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+  for (const el of document.querySelectorAll('.lang-label')) el.textContent = LANG_LABEL[lang];
   for (const btn of document.querySelectorAll('.lang-btn')) {
     btn.setAttribute('aria-pressed', String(btn.dataset.lang === lang));
     btn.classList.toggle('on', btn.dataset.lang === lang);
@@ -138,7 +153,7 @@ export function mountSwitch(parent) {
 
   const label = document.createElement('span');
   label.className = 'lang-label';
-  label.textContent = '语言';
+  label.textContent = LANG_LABEL[lang];
   row.appendChild(label);
 
   for (const [code, text] of [['zh', '中文'], ['en', 'English']]) {
