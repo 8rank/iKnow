@@ -504,8 +504,8 @@ def handler(params):
         r["last_ts"] = db.apple_time(r["last_ts"])
         r["minutes"] = round((r["seconds"] or 0) / 60.0, 1)
         r["days_silent"] = int((last_ts - r["last_ts"]) / 86400.0)
-        r["quiet_share"] = (r["quiet_n"] / float(r["n"])) if r["n"] else 0
-        r["out_share"] = (r["outgoing"] / float(r["n"])) if r["n"] else 0
+        r["quiet_share"] = ((r["quiet_n"] or 0) / float(r["n"])) if r["n"] else 0
+        r["out_share"] = ((r["outgoing"] or 0) / float(r["n"])) if r["n"] else 0
         r.pop("seconds", None)
         clean.append(r)
     people = clean
