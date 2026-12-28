@@ -1,0 +1,211 @@
+/* dict-exposure.js — 还有谁在读它（控制平面，exposure.js）。 */
+
+export default {
+  'The control plane': '控制平面',
+  '"It is on my device" is not the same as "only I can see it": this graph is read by a fleet of separate views, copied into other files, and some of the views around it are fed by your other devices':
+    '「它在我设备上」并不等于「只有我能看到」：这张图谱被一整队各自独立的视图读取、被复制进别的文件，而它周围有些视图的数据还来自你的其他设备',
+  'The personal graph is the first copy, not the only one. This page maps the derived views that hold a standing subscription on it, the addresses they name in other subsystems, the projection tables that hold the same facts over again, the streams that arrive from your other devices, and the parts that are set up but empty.':
+    '个人图谱是第一份副本，不是唯一一份。这一页画出：对它挂着长期订阅的派生视图、这些视图在其他子系统里点名的地址、把同样的事实再存一遍的投影表、从你其他设备流入的流，以及那些配置好了却空着的部分。',
+  'derived views hold a standing subscription on the personal graph':
+    '有这么多派生视图对个人图谱挂着长期订阅',
+  '31 of the 102 views this platform has instantiated read the personal graph directly, 29 of them on a "live" schedule that fires the moment a fact changes. 53 views read some primary source — the graph, the shipped world knowledge, or an ingestion stream — 37 more are fed only by the output of other views, and 12 declare no subscription at all. Each subscription lists the entity classes and fields it watches; some name none and watch everything.':
+    '这个平台实例化的 102 个视图里有 31 个直接读个人图谱，其中 29 个用的是「实时」调度，事实一变就立刻触发。53 个视图读某个主数据源——图谱、随系统出厂的世界知识，或者某条采集流；另有 37 个只吃其他视图的输出；12 个完全不声明订阅。每个订阅都列出它盯的实体类和字段；有些一个都不写，那就是全都看。',
+  'views instantiated on this device': '在本机实例化的视图',
+  '165 view configurations ship; 74 of them were never instantiated, and 11 live views have no config file in the bundle':
+    '出厂带 165 份视图配置；其中 74 份从未被实例化，而 11 个活着的视图在本数据包里没有配置文件',
+  'standing subscriptions': '长期订阅',
+  '119 of them fire live; 297 subscription states are tracked': '其中 119 个是实时触发的；共跟踪 297 个订阅状态',
+  'databases written on this disk': '在这块盘上写出的数据库',
+  '6.4 MB of derived copies, across 52 distinct table names': '6.4 MB 的派生副本，分布在 52 个不同表名下',
+  'target addresses in other subsystems': '在其他子系统里的目标地址',
+  'named by 15 views; no file for them in the stores iKnow reads': '被 15 个视图点名；在 iKnow 读取的那些存储库里没有对应文件',
+  'views publish deltas onto the stream fabric': '有视图把增量发布到流总线',
+  'other system processes can subscribe to these changes as they happen': '其他系统进程可以订阅这些变化，随发生随取',
+  'other devices feeding its views': '喂给它视图的其他设备',
+  '6 ingestion streams are polled from other hardware the owner signs in on, across 7 declared platform families, and read by defaultResolverInteractions, siriRemembers':
+    '有 6 条采集流是从本人登录的其他硬件上轮询来的，跨 7 个声明的平台族，由 defaultResolverInteractions、siriRemembers 读取',
+  'Every subscription in the platform, by what it reads and how often':
+    '平台里的每一个订阅：读什么，多久读一次',
+  '225 listener configurations across 102 views. "knowledgeGraph" is the personal graph itself; "biome" is the live event fabric the device publishes onto; "view" means one derived view feeding another, which is how a fact reaches a consumer that never touched the graph. A schedule of "none" does not mean disabled — it means "recompute when something upstream tells me to". The platform registers 138 distinct sources in total.':
+    '102 个视图上共 225 份监听配置。`knowledgeGraph` 就是个人图谱本身；`biome` 是设备往上面发布事件的实时事件总线；`view` 表示一个派生视图喂给另一个，事实就是这样到达了一个根本没碰过图谱的消费者。调度写成 `none` 不是停用——意思是「上游通知我，我就重算」。平台总共注册了 138 个不同数据源。',
+  'What the subscribers actually asked to be told about': '订阅者实际要求被告知的是什么',
+  'The 31 personal-graph subscribers do not read the whole store: each one declares the entity classes and the predicate paths it wants. Pooled, they name 52 distinct predicates. Bars show how many triples the live graph currently holds for each — the 18 largest of the 34 that carry any data at all. A predicate here is a claim about a person: a name, an address facet, a handle, a photo-cluster binding. Hover a bar for the consumers that subscribe to it.':
+    '这 31 个个人图谱订阅者并不是把整个库都读一遍：每个都声明自己要哪些实体类和谓词路径。合起来，它们点名 52 个不同谓词。柱子显示活图谱当前为每个谓词存了多少条三元组——34 个有数据的里前 18 大。这里一个谓词就是一条关于某人的陈述：一个名字、一个地址分面、一个联系方式、一条照片簇绑定。把鼠标停在柱子上看有哪些消费者订阅了它。',
+  'triples in the live graph': '活图谱里的三元组',
+  'subscribing views': '订阅的视图',
+  'Subscribed fields with no rows in the live graph': '在活图谱里一行数据都没有的订阅字段',
+  '18 of the 52 subscribed fields have no rows in the live graph. The subscriptions are registered; the facts are not there. Bars show how many views subscribe to each one.':
+    '52 个订阅字段里有 18 个在活图谱里一行都没有。订阅注册着，事实不在那儿。柱子显示有多少个视图订阅了每一个字段。',
+  'rows in the archive': '档案里的行数',
+  'views subscribing': '订阅的视图数',
+  'Every personal-graph subscriber, and the slice it asked for': '每个个人图谱订阅者，以及它要的那一小块',
+  '31 subscriptions': '31 个订阅',
+  'One row per standing subscription on the personal graph. "Stores" says which layers it watches — the person graph, the calendar graph, or both. A subscription that names no class and no predicate is not the narrowest consumer but the widest: it sees everything. 1 of these declares no filter at all.':
+    '个人图谱上每个长期订阅一行。「存储库」那列说的是它盯哪几层——人物图谱、日历图谱，还是两者。一个既没写实体类也没写谓词的订阅不是最窄的消费者，而是最宽的：它什么都看。其中有 1 个完全不声明筛选条件。',
+  'layers watched': '盯的层',
+  'entity classes': '实体类',
+  'predicate paths': '谓词路径',
+  'restricted to sources': '限定来源',
+  'The reified predicate paths those subscriptions name': '这些订阅点名的具象化谓词路径',
+  'A slash-separated path walks into a reified statement: the predicate, the statement class it opens, and the facet inside it. Read left to right, these are the exact fields a consumer wants — decoded here against the shipped ontology so they read as English rather than as identifiers.':
+    '用斜杠分开的路径，一步步走进一条具象化陈述：谓词、它打开的陈述类，以及里面那个分面。从左往右读，这些正是消费者要的字段——这里对着出厂本体做了解码，所以它们读起来是话，不是标识符。',
+  'has association › agent affiliation relationship type › relationship label': '有关联 › 代理归属关系类型 › 关系标签',
+  'identifier › identifier relationship type › identifier type': '标识符 › 标识符关系类型 › 标识符类型',
+  'identifier › identifier relationship type › identifier id': '标识符 › 标识符关系类型 › 标识符 id',
+  'has location relationship › location relationship type › is a': '有位置关系 › 位置关系类型 › 是',
+  'has location relationship › location relationship type › has location': '有位置关系 › 位置关系类型 › 有位置',
+  'has location relationship › location relationship type › personalized label': '有位置关系 › 位置关系类型 › 个性化标签',
+  'has address › address relationship type › is a': '有地址 › 地址关系类型 › 是',
+  'has address › address relationship type › postal code': '有地址 › 地址关系类型 › 邮政编码',
+  'has address › address relationship type › full street address': '有地址 › 地址关系类型 › 完整街道地址',
+  'has address › address relationship type › address country': '有地址 › 地址关系类型 › 地址国家',
+  'has address › address relationship type › city': '有地址 › 地址关系类型 › 城市',
+  'has address › address relationship type › country code ISO 3166-1 alpha-2': '有地址 › 地址关系类型 › 国家码 ISO 3166-1 alpha-2',
+  'has address › address relationship type › administrative district': '有地址 › 地址关系类型 › 行政区',
+  'has address › address relationship type › sub administrative area': '有地址 › 地址关系类型 › 次级行政区',
+  'has address › address relationship type › sub locality': '有地址 › 地址关系类型 › 次级地点',
+  'has contact information › address relationship type › is a': '有联系方式 › 地址关系类型 › 是',
+  'has contact information › address relationship type › email address': '有联系方式 › 地址关系类型 › 邮箱地址',
+  'has contact information › address relationship type › phone number': '有联系方式 › 地址关系类型 › 电话号码',
+  'has association › agent affiliation relationship type › is a': '有关联 › 代理归属关系类型 › 是',
+  'has association › agent affiliation relationship type › person identifier': '有关联 › 代理归属关系类型 › 人物标识符',
+  'identifier › identifier relationship type › is a': '标识符 › 标识符关系类型 › 是',
+  'identifier › identifier relationship type › username': '标识符 › 标识符关系类型 › 用户名',
+  'identifier › identifier relationship type › source URL': '标识符 › 标识符关系类型 › 来源 URL',
+  'has visual identifier › visual identifier relationship type › is a': '有视觉标识符 › 视觉标识符关系类型 › 是',
+  'has visual identifier › visual identifier relationship type › association reason': '有视觉标识符 › 视觉标识符关系类型 › 关联原因',
+  'has visual identifier › visual identifier relationship type › suggested name': '有视觉标识符 › 视觉标识符关系类型 › 建议名称',
+  'has visual identifier › visual identifier relationship type › visual identifier': '有视觉标识符 › 视觉标识符关系类型 › 视觉标识符',
+  'employer › employment relationship type › is a': '雇主 › 雇佣关系类型 › 是',
+  'employer › employment relationship type › member of': '雇主 › 雇佣关系类型 › 所属',
+  'has association › agent affiliation relationship type › unlocalized relationship label': '有关联 › 代理归属关系类型 › 未本地化关系标签',
+  'identifier › identifier relationship type › has profile image': '标识符 › 标识符关系类型 › 有头像',
+  'has visual identifier › visual identifier relationship type › suggested relationship to device owner': '有视觉标识符 › 视觉标识符关系类型 › 与设备主人的建议关系',
+  'Views that name a target in another subsystem': '在其他子系统里点名了目标的视图',
+  '15 views declare a target — a "Database.View" address in another subsystem. Grouped by database, that is 5 addresses, none with a file in the stores iKnow reads. What a target means is not documented: for some views it is where they build an index over another subsystem\'s stream, so a target does not show that data leaves the graph.':
+    '15 个视图声明了一个目标——别的子系统里一个「数据库.视图」形式的地址。按数据库归并就是 5 个地址，在 iKnow 读取的存储库里都没有对应文件。目标意味着什么没有文档：对某些视图来说，它是在别的子系统的流上建索引的地方，所以有目标并不说明数据离开了图谱。',
+  'target address': '目标地址',
+  'artifact type': '制品类型',
+  'also on the stream': '同时也在流上',
+  'The views that publish deltas onto the stream fabric': '把增量发布到流总线上的视图',
+  '13 of the 102 views set writeToStream, which by its name sends their changes to a stream other processes can read. Bars show how much each one holds locally; the greyed bars name an address iKnow has no file for, so their volume cannot be measured here. A publisher is not proof of a subscriber — no subscribing process is identified anywhere in these stores — but the fan-out is declared here rather than inferred.':
+    '102 个视图里有 13 个设了 writeToStream，从名字看就是把它们的变更送到一条其他进程能读的流上。柱子显示每个视图在本地存了多少；灰色的柱子点名了一个 iKnow 没有文件的地址，所以在这里量不出它的体量。有发布者不等于有订阅者——这些存储库里任何地方都没识别出订阅进程——但这个扇出是在这里被声明出来的，不是推测出来的。',
+  'writes a file iKnow reads': '写出 iKnow 能读的文件',
+  'no file in the stores iKnow reads': '在 iKnow 读取的存储库里没有文件',
+  'Biome ingestion — and the streams that arrive from other hardware': 'Biome 采集——以及从其他硬件流进来的那些流',
+  '15 distinct ingestion streams feed this platform. 6 of them are registered twice: once locally, and once per paired device, with the device identity carried as a suffix on the source identifier. Counting those suffixes gives 4 distinct devices paired with this Mac whose activity reaches the views listed below. The graph itself records no device of origin. The cross-device subscriptions declare excludeLocal and are polled on the every7Minutes schedule, across 7 platform families. The device identifiers are counted here and never rendered: they name the owner\'s other hardware.':
+    '有 15 条不同采集流喂这个平台。其中 6 条注册了两遍：一次本地，一次按每台配对设备，设备身份以后缀形式挂在源标识符上。数这些后缀，得到 4 台与本机配对的设备，它们上的活动会流进下面列出的视图。图谱本身不记录来源设备。跨设备订阅声明了 excludeLocal，按 every7Minutes 调度轮询，跨 7 个平台族。设备标识符在这里只被计数、从不显示：它们点的是本人的其他硬件。',
+  'also arrives from a paired device': '也从配对设备流入',
+  'read locally only': '只读本地',
+  'local registrations': '本地注册',
+  'from paired hardware': '来自配对硬件',
+  'The cross-device subscriptions, in full': '跨设备订阅，全列',
+  'Each row is a subscription that deliberately skips this machine\'s own events and reads the same stream from every other device the owner is signed in on. The platform families named in those subscriptions are the hardware classes these views are prepared to ingest from:':
+    '每一行都是一个故意跳过本机自身事件、转而从本人登录的其他每台设备读同一条流的订阅。这些订阅里点名的平台族，就是这些视图准备好接收数据的硬件类别：',
+  'declared platform families': '声明的平台族',
+  'The physical output map: which table each view writes, into which file': '物理输出地图：每个视图往哪张表、写进哪个文件',
+  '96 (view, table) pairs across 92 views and 26 declared output paths. 20 of those paths resolve to a file in this bundle; 6 are addresses in subsystems that were not captured. 10 views declare no table at all — they write through a custom writer instead. Table names are not unique: 43 different views all write a table called "kv", so a table name alone identifies nothing — the file path is the key. Bars count the views writing into each path.':
+    '96 对（视图，表），分布在 92 个视图和 26 条声明的输出路径上。其中 20 条路径解析到本数据包里的文件；6 条是没被采集的子系统里的地址。10 个视图完全不声明表——它们走自定义写入器。表名不唯一：43 个不同视图都写一个叫 `kv` 的表，所以单看表名什么也识别不出来——文件路径才是键。柱子数的是往每条路径里写的视图数。',
+  'a file in this bundle': '本数据包里的文件',
+  'an address outside it': '包外的地址',
+  'table it writes': '它写的表',
+  'file on this disk': '本盘上的文件',
+  'not in this bundle': '不在本数据包',
+  'How many times the same facts are written down': '同样的事实被抄了几遍',
+  'The live graph holds 8,471 triples — 7,473 in the person layer and 998 in the calendar layer. It also keeps a full-text index of their object strings. 12 projection tables in the artifact stores then hold 26,014 rows of the same shape — 3.07× the live graph — and 6 of those projections carry a further full-text index over the same object text, 15,582 rows of it. Each copy is refreshed by its own view on its own schedule.':
+    '活图谱里有 8,471 条三元组——人物层 7,473 条，日历层 998 条。它还为自己的客体字符串维护一份全文索引。制品库里的 12 张投影表再存下 26,014 行同样形状的数据——是活图谱的 3.07 倍——其中 6 张投影还为同样的客体文本另带一份全文索引，共 15,582 行。每一份副本都由自己的视图按自己的调度刷新。',
+  'the graph itself': '图谱本身',
+  "the graph's own full-text index": '图谱自己的全文索引',
+  'projected copies in artifact files': '制品文件里的投影副本',
+  'full-text indexes over those copies': '这些副本上的全文索引',
+  'share of every written-down row': '占全部被写入行数的比例',
+  'The projections, one by one': '这些投影，逐张看',
+  "Each of these is a table with the graph's own five reified columns, held in a separate file, written by a separate view. 6 carry their own *_object_fts index over the same text and are drawn in colour. A further 3 projection tables exist with the same schema and hold nothing on this device.":
+    '每一张都是带图谱那五个具象化列的表，放在另一个文件里，由另一个视图写入。其中 6 张为同样的文本各带一个 `*_object_fts` 索引，用彩色画出。还有 3 张同结构的投影表存在，但在这台设备上什么都没有。',
+  'carries its own full-text index': '自带全文索引',
+  'no full-text index': '无全文索引',
+  'projection table': '投影表',
+  'When each subscription last saw its source move': '每个订阅最后一次看到它的源发生变化',
+  '225 of the 297 tracked subscriptions carry a real timestamp, spanning 2024-10-15 to 2026-12-28. This is the last time the *source* changed, not the last time the view ran — the platform also stores a runByTimestamp, but that is an SLA deadline in the future (109 subscriptions carry one, the furthest reaching 2027-01-08), so it is never plotted here as a run time. Months with no movement are absent from the axis rather than drawn as zero.':
+    '297 个被跟踪的订阅里有 225 个带真实时间戳，跨 2024-10-15 至 2026-12-28。这是「源」最后一次变化的时间，不是视图最后一次运行的时间——平台还存了一个 runByTimestamp，但那是一个指向未来的 SLA 截止时间（109 个订阅带它，最远的到 2027-01-08），所以绝不在这里当成运行时间画。没有变化的月份在轴上直接缺席，而不是画成零。',
+  'subscriptions whose source last moved then': '源最后一次在那时变化的订阅数',
+  'And what has never fired at all': '以及从来没触发过的那些',
+  '72 subscriptions carry a source timestamp of exactly zero. Zero is not null here: it renders as 1 January 2001 if you let it, and a freshness chart that does not filter it reports two decades of staleness that never happened. Of those 72, 17 sit on "alwaysUpdate" pseudo-sources where a timestamp would be meaningless by design; the remaining 55 are on real sources and have genuinely never seen them move. Bars show the 35 views affected, by how many of their subscriptions are cold.':
+    '有 72 个订阅的源时间戳恰好是零。零在这里不是空值：你放任它，它就会渲染成 2001 年 1 月 1 日，一张不过滤它的新鲜度图会报出二十年根本不存在的陈旧。这 72 个里有 17 个挂在 `alwaysUpdate` 这类伪源上，那里时间戳在设计上就没有意义；剩下 55 个挂在真实源上，确实从没见过它们变化。柱子显示受影响的 35 个视图，按各自有几个冷订阅排列。',
+  'subscriptions never fired': '从未触发的订阅数',
+  'on which source types': '分布在哪些源类型上',
+  'The most recent movement, as of this snapshot': '最近的变化，截至这份快照',
+  '40 most recent of 225': '225 个里最近的 40 个',
+  'Capped at 40 rows, most recent first. 1 of them are subscriptions on a stream arriving from a paired device; the device identifier has been stripped from the stream name below — it is counted on this page, never printed. A knowledgeGraph row with no named source is a subscription to the whole store rather than to one stream.':
+    '最多 40 行，最近的在前。其中 1 个是订阅来自配对设备的流；下面的流名里设备标识符已被剥掉——它在这一页只被计数，从不打印。一行 knowledgeGraph 如果没点名源，那是对整个库的订阅，而不是对某一条流。',
+  'from a paired device': '来自配对设备',
+  'The negatives, which are findings and not gaps': '那些「没有」，它们是结论，不是空白',
+  'A control plane is as revealing where it is idle as where it is busy. Each panel below states what was measured, the search that produced the negative, and what it would look like if it were not negative.':
+    '一个控制平面闲着的地方和忙着的地方一样说明问题。下面每一块都写清楚量了什么、是哪次搜寻得出了这个「没有」，以及如果它不是「没有」会是什么样。',
+  'rows at this snapshot, across 3 declared columns — one of them a time-to-live':
+    '这份快照下的行数，跨 3 个声明列——其中一个是存活期',
+  'rows at this snapshot, across 8 declared columns — one of them a time-to-live':
+    '这份快照下的行数，跨 8 个声明列——其中一个是存活期',
+  'the service flag tied to it': '与它绑定的服务开关',
+  "GlobalKnowledgeService is in the platform's enabled feature-flag list":
+    'GlobalKnowledgeService 在平台已启用的功能开关列表里',
+  'The off-device query cache: measured occupancy, and the storage forensics behind it':
+    '离机查询缓存：实测占用，以及它背后的存储取证',
+  "globalKnowledge.db holds the world knowledge Apple ships with the device and, by iKnow's reading, a cache for answers fetched from elsewhere: iKnow picks out the cache tables by shape, because their rows carry a time-to-live. They hold no rows now. dbstat reports 15 b-trees behind them, 61 KB and 3 cells in all, and iKnow finds no data in those cells. So iKnow finds no cached answers right now. That does not show nothing ever left this device: a time-to-live pruner would leave the same picture.":
+    '`globalKnowledge.db` 装着 Apple 随设备出厂的世界知识，以及按 iKnow 的读法，一个存放「从别处取回的答案」的缓存：iKnow 按形状把缓存表挑出来，因为它们的行带存活期。现在这些表里没有行。dbstat 报告它们背后有 15 个 B 树、61 KB、合计 3 个单元，而 iKnow 在这 3 个单元里找不到数据。所以 iKnow 现在找不到缓存的答案。这并不能说明从来没有东西离开过这台设备：一个按存活期清理的进程会留下同样的画面。',
+  'shipped world knowledge': '出厂世界知识',
+  'off-device cache': '离机缓存',
+  'store metadata': '存储元数据',
+  'What the device does read from Apple-authored knowledge': '设备确实从 Apple 写好的知识里读的东西',
+  '4 subscriptions': '4 个订阅',
+  'The world-knowledge side of the same file is not empty: 3 shipped assets are loaded, and 4 views subscribe to them by name. These are Apple\'s own reference data that ship with macOS: holidays, media entities, and a table of prior confidences.':
+    '同一个文件里「世界知识」那一侧并不是空的：3 份出厂资产被加载，4 个视图按名字订阅它们。这些是 macOS 自带的 Apple 参考数据：节假日、媒体实体，以及一张先验置信度的表。',
+  'subscribed by': '订阅者',
+  'Stores that exist, carry a full schema, and hold nothing': '存在、带着完整表结构、却什么都没有的存储库',
+  '12 of the 30 stores in this bundle hold zero data rows — 8 of the 20 artifact projections among them. They still occupy 4.5 MB of schema, indexes and migrations. Read this as "no data was captured here", not "no such activity happened". Separately, 21 full-rebuild staging copies take another 995 KB and hold 0 rows between them.':
+    '本数据包 30 个存储库里有 12 个一行数据都没有——其中 8 个是 20 张制品投影之一。它们仍然占着 4.5 MB 的表结构、索引和迁移记录。这要读成「这里没采到数据」，不是「没有发生过这种事」。另外，21 份全量重建的暂存副本又占了 995 KB，加起来 0 行。',
+  'Fields that exist and are unset on every row': '存在但每一行都没设值的字段',
+  'Swept across every populated artifact table: 23 columns carry exactly one value on every row, and that value is off — zero, empty, or null. 2 of them are declared BOOLEAN and are never true here, among them entityImportanceSignalsIDMap.isEmergencyContact and entityImportanceSignalsIDMap.isFavorite. 4 are text columns empty on every row, among them app_subgraph.relationshipPredicate, bidirectionalPersonEntityInteractionEvents.behaviorIdentifier and bidirectionalPersonInteractionMechanisms.entityIdentifier. Bars are sized by how many rows the empty column covers, capped at the 16 widest; the table below holds all 23.':
+    '对每张有数据的制品表扫了一遍：23 个列在每一行上都只有一个取值，而那个取值是「关」——零、空串或者 null。其中 2 个声明为 BOOLEAN，在这里从不为真，包括 entityImportanceSignalsIDMap.isEmergencyContact 和 entityImportanceSignalsIDMap.isFavorite。4 个是每一行都空的文本列，包括 app_subgraph.relationshipPredicate、bidirectionalPersonEntityInteractionEvents.behaviorIdentifier 和 bidirectionalPersonInteractionMechanisms.entityIdentifier。柱子按空列覆盖的行数定长，最多取最宽的 16 个；下面的表是全部 23 个。',
+  'a declared flag, never true': '声明为标记，从不为真',
+  'empty, null or zero on every row': '每一行都是空、null 或零',
+  'number, zero on every row': '数字，每行都是零',
+  'text, empty on every row': '文本，每行都是空',
+  'null on every row': '每行都是 null',
+  'flag, never set': '标记，从未置位',
+  'Machinery that is built, subscribed and still unfed': '建好了、订阅着、却始终没喂东西的机械',
+  '7 empty output tables': '7 张空输出表',
+  'These tables sit inside stores that do hold data, each written by a named, instantiated view with subscriptions — and each holds nothing here. The 26 further empty tables not listed here belong to no view at all; they sit in 6 stores — graph.db (11), Artifacts__internal__views.db (8), Artifacts__siri__remembers__view.db (3), globalKnowledge.db (2), Artifacts__photosAutonaming__photosAutonaming.db (1), views.db (1).':
+    '这些表待在有数据的存储库里，每一张都由一个有名有姓、已实例化、带订阅的视图写入——而每一张在这里都是空的。另外 26 张没列出的空表完全不属于任何视图；它们分布在 6 个库里——graph.db（11）、Artifacts__internal__views.db（8）、Artifacts__siri__remembers__view.db（3）、globalKnowledge.db（2）、Artifacts__photosAutonaming__photosAutonaming.db（1）、views.db（1）。',
+  'written by view': '写入视图',
+  'its subscriptions': '它的订阅数',
+  'of which never fired': '其中从未触发',
+  'relevance-model features naming it': '点名了它的相关度模型特征',
+  'The side store: a key-value bag SQL cannot read, keyed by identifiers that join to other stores':
+    '旁路存储：一只 SQL 读不了的键值口袋，键是能连到其他存储库的标识符',
+  "The platform keeps 1,017 entries across 17 domains in a key-value store whose values are binary property lists — opaque on all 17 domains, so no query can filter or aggregate on what they hold. The keys, though, are plain text, and 616 of them are identifiers rather than labels: 404 are photo-library local identifiers, and the rest map one of the graph's id spaces onto another. Classified here by shape and counted; not one key is printed, because printing them would republish the join. Bars are sized by keys per domain.":
+    '平台在一个键值存储里、跨 17 个域存了 1,017 个条目，值是二进制 plist——17 个域全是不透明，所以任何查询都没法按里面的内容筛选或聚合。但键是明文，其中 616 个是标识符而不是标签：404 个是照片库的本地标识符，其余的把图谱的某个 id 空间映射到另一个。这里只按形状分类并计数；一个键都不打印，因为打印出来就等于把连接关系又公开一遍。柱子按每个域的键数定长。',
+  'a Photos local identifier — joins into the photo library': '一个照片库本地标识符——能连进照片库',
+  'a word or label': '一个词或标签',
+  "an entity id in one of the graph's id spaces": '图谱某个 id 空间里的实体 id',
+  'a Wikidata concept id': '一个 Wikidata 概念 id',
+  'what the keys are': '键是什么',
+  'bytes of value': '值的字节数',
+  'binary property lists': '二进制 plist',
+  'Platform keys that look like machine identifiers': '看起来像机器标识符的平台键',
+  '7 control keys': '7 个控制键',
+  'The view registry carries 7 platform-level keys beside the view configurations. By their names they look like identifiers of this machine and its paired devices, so only their lengths are shown.':
+    '视图注册表在视图配置旁边还带着 7 个平台级键。从名字看，它们像这台机器和它配对设备的标识符，所以只显示长度。',
+  'What ships, what is switched on, and what is dark': '出厂了什么、开了什么、什么是暗的',
+  '165 view configurations ship in the ontology bundle; 102 are instantiated here. 91 live views have a config file, 74 shipped configs were never instantiated, and 11 live views have no config file in the bundle, so their configuration comes from elsewhere. 10 feature flags are enabled on this device while only 5 are referenced by an instantiated view. On the health side, 89 views have created their tables and 84 carry a resume bookmark. 35 views have a non-NULL error message and 0 have a non-empty one: every stored error is the empty string, so a plain IS NOT NULL check would count 35 failing views that are not failing.':
+    '本体包里带了 165 份视图配置；这里实例化了 102 个。91 个活视图有配置文件，74 份出厂配置从未被实例化，11 个活视图在包里没有配置文件，它们的配置来自别处。这台设备上启用了 10 个功能开关，而只有 5 个被某个已实例化视图引用。健康度方面：89 个视图建好了自己的表，84 个带续跑书签。35 个视图的错误信息不是 NULL，而 0 个是非空的：所有存着的错误都是空串，所以光用 IS NOT NULL 判断，会数出 35 个其实没出错的「出错」视图。',
+  'gated by a flag that is enabled here': '由本机已启用的开关控制',
+  'ungated, or gated by a flag not enabled': '无开关，或由未启用的开关控制',
+  '(no flag — always on)': '（无开关——一直开着）',
+  'views it gates': '它控制的视图数',
+  'of which publish to a stream': '其中发布到流上的',
+  'enabled on this device': '在本机已启用',
+  'The master view catalogue': '视图总目录',
+  "Every instantiated view, what it generates, where it writes, who it targets, how many sources it listens to and whether it has materialised. This is the whole control plane in one table — the list of things on this machine that have an opinion about the owner's data.":
+    '每一个已实例化的视图：它生成什么、往哪写、指向谁、听几个源，以及是否已物化。这就是一整张表里的整个控制平面——这台机器上那些「对主人的数据有看法」的东西的清单。',
+};
