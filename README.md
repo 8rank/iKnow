@@ -6,6 +6,17 @@
 
 <p align="center">See what your Mac knows about you.</p>
 
+> **中文界面分支 / Chinese UI branch.** 这是
+> [8rank/iKnow](https://github.com/8rank/iKnow) 的非官方分支，在原版之上加了
+> 一层中英文界面切换：页面逻辑与英文原文一行未改，翻译作用在渲染后的 DOM 上。
+> 详见[中文界面](#中文界面--chinese-interface)。
+>
+> This is an unofficial branch of [8rank/iKnow](https://github.com/8rank/iKnow)
+> that adds a Chinese interface layer on top of the original. No page logic and
+> no English copy was changed — the translation is applied to the rendered DOM,
+> so English is still the source of truth. See
+> [Chinese interface](#中文界面--chinese-interface).
+
 macOS builds a knowledge graph about the person who uses it: who you know, how
 it decided those people are related to you, who you write to and how often,
 whose faces recur in your photos, where you might be next. Check out the [write up](https://8rank.ai/game/apple-intelligence-personal-knowledge-graph).
@@ -129,9 +140,50 @@ sends what it reads to wherever its model runs. So the manual makes it ask you,
 before it reads anything, whether you trust that provider with your graph, and
 then read only what each question needs.
 
+## 中文界面 / Chinese interface
+
+This branch adds a Chinese interface layer on top of upstream iKnow. Nothing in
+the page logic or the English copy has been changed: the translation runs over
+the rendered DOM, so English stays the single source of truth and switching
+back is exact.
+
+**怎么切** — 侧边栏底部有一行「语言 · 中文 / English」，默认中文，选择记在
+`localStorage` 的 `iknow.lang` 里。点 `English` 就完全回到原版的样子。
+
+**是怎么做的** — 不改任何页面，渲染完在 DOM 上做一次文案替换。
+
+| 文件 | 作用 |
+| --- | --- |
+| `public/js/i18n-core.js` | 词条编译与查表：把「英文原文 → 中文」编成精确键，含 `§` 的键编成带变量的模板，再按词边界匹配。纯逻辑，不碰 DOM，可在 Node 里离线验证覆盖率 |
+| `public/js/i18n.js` | 渲染后替换文本节点与 `title` / `aria-label` / `placeholder` / `alt`；`MutationObserver` 兜住路由切换、异步区块和图表重绘，新节点也会被翻译；英文原文存在 `WeakMap` 里，随时切回 |
+| `public/js/i18n/dict-*.js` | 16 个词条文件，覆盖 12 个页面，约 2000 条 |
+| `public/js/app.js` | 两处：`import` 开关，`boot()` 里挂进侧边栏 |
+| `public/css/app.css` | 末尾追加语言开关的样式 |
+| `public/index.html` | `<html lang="zh-CN">` |
+
+**怎么加词条** — 在对应页面的 `dict-*.js` 里加一条 `'英文原文': '中文'`。键必须是
+页面上那个文本节点逐字的样子，数字也照抄；句子中间有变量（数字、名字、id）时，
+用 `§` 占位，译文里同样写 `§`，捕获到的原文会被填回去。
+
+**口径** — the store→存储库、entity→实体、predicate→谓词、confidence→置信度、
+facet→分面、face cluster→人脸簇、handle→联系方式、ingest→采集、
+Full Disk Access→完全磁盘访问权限；`iKnow`、`Eighth Rank` 保留原名。
+
+**刻意不翻** — `nm_*` 本体列名、`PS102` / `SB104` 这类谓词与类编号、bundle id、
+`lsBundleRecord:` / `ekEvent` 这类命名空间 id、令牌串、人名与公司名、应用名。
+这些是数据本身，翻了反而读不懂，所以表格里仍会看到 `cnContact`、
+`isCurrentUser` 这类英文。
+
+**没覆盖的口子** — 不带 token 打开时那张「Open the link from the terminal」提示页，
+以及 `server.py` 的终端输出，仍是英文。它们不在页面 UI 之内，接不进这个开关。
+
+**想回滚** — 改动都在 `zh-cn-ui` 分支的提交里，`git revert` 即可；只想临时看英文，
+点侧边栏的 `English`，或清掉 `localStorage` 的 `iknow.lang`。
+
 ## License
 
-Apache 2.0. See [LICENSE](LICENSE).
+Apache 2.0. See [LICENSE](LICENSE). 相对上游的修改已在上文说明，原作者版权与
+许可证未作任何改动。
 
 ---
 
