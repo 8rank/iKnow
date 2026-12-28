@@ -14,6 +14,12 @@
 > so English is still the source of truth. See
 > [Chinese interface](#中文界面--chinese-interface).
 
+<p align="center">
+  <img src="docs/zh-cn-ui.png" width="920" alt="中文界面：置信度页面，侧边栏、标题、图注与图例全部为中文">
+</p>
+
+<p align="center"><sub>截图取自开发者的机器，侧边栏底部的「分享时脱敏」已打开；其中的计数是那台机器的真实数字，不是示例数据。</sub></p>
+
 macOS builds a knowledge graph about the person who uses it: who you know, how
 it decided those people are related to you, who you write to and how often,
 whose faces recur in your photos, where you might be next. Check out the [write up](https://8rank.ai/game/apple-intelligence-personal-knowledge-graph).
