@@ -764,3 +764,37 @@ html.force-locked { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }
 }
+
+/* 语言开关：侧边栏最底部，跟在脱敏开关后面。 */
+.sidebar-lang {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+.lang-label {
+  margin-right: auto;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+.lang-btn {
+  font: inherit;
+  font-size: 11px;
+  line-height: 1;
+  padding: 5px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: color .12s, border-color .12s, background .12s;
+}
+.lang-btn:hover { color: var(--text-primary); border-color: var(--border-strong); }
+.lang-btn.on {
+  color: var(--text-primary);
+  font-weight: 560;
+  border-color: var(--border-strong);
+  background: var(--surface-2);
+}

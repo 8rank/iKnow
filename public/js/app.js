@@ -19,6 +19,7 @@
  */
 
 import { h } from './viz.js';
+import { mountSwitch } from './i18n.js';
 
 import * as home from './pages/home.js';
 import * as overview from './pages/overview.js';
@@ -206,8 +207,7 @@ function buildNav() {
       h('span', { text: '.' }),
     ]),
   ]));
-  nav.appendChild(h('div', { class: 'sidebar-redact' }, [
-    h('button', {
+  nav.appendChild(h('div', { class: 'sidebar-redact' }, [    h('button', {
       class: 'redact-switch',
       type: 'button',
       role: 'switch',
@@ -287,6 +287,7 @@ async function route() {
 async function boot() {
   applyRedaction();
   buildNav();
+  mountSwitch(document.getElementById('nav'));
   addEventListener('hashchange', route);
   route();
 
