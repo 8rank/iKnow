@@ -6,10 +6,7 @@
 
 <p align="center">See what your Mac knows about you.</p>
 
-> **中文界面分支 / Chinese UI branch.** 这是
-> [8rank/iKnow](https://github.com/8rank/iKnow) 的非官方分支，在原版之上加了
-> 一层中英文界面切换：页面逻辑与英文原文一行未改，翻译作用在渲染后的 DOM 上。
-> 详见[中文界面](#中文界面--chinese-interface)。
+> **中文界面分支 / Chinese UI branch.** 这是 [8rank/iKnow](https://github.com/8rank/iKnow) 的非官方分支，在原版之上加了一层中英文界面切换：页面逻辑与英文原文一行未改，翻译作用在渲染后的 DOM 上。详见[中文界面](#中文界面--chinese-interface)。
 >
 > This is an unofficial branch of [8rank/iKnow](https://github.com/8rank/iKnow)
 > that adds a Chinese interface layer on top of the original. No page logic and
@@ -147,8 +144,7 @@ the page logic or the English copy has been changed: the translation runs over
 the rendered DOM, so English stays the single source of truth and switching
 back is exact.
 
-**怎么切** — 侧边栏底部有一行「语言 · 中文 / English」，默认中文，选择记在
-`localStorage` 的 `iknow.lang` 里。点 `English` 就完全回到原版的样子。
+**怎么切** — 侧边栏底部有一行「语言 · 中文 / English」，默认中文，选择记在 `localStorage` 的 `iknow.lang` 里。点 `English` 就完全回到原版的样子。
 
 **是怎么做的** — 不改任何页面，渲染完在 DOM 上做一次文案替换。
 
@@ -161,29 +157,19 @@ back is exact.
 | `public/css/app.css` | 末尾追加语言开关的样式 |
 | `public/index.html` | `<html lang="zh-CN">` |
 
-**怎么加词条** — 在对应页面的 `dict-*.js` 里加一条 `'英文原文': '中文'`。键必须是
-页面上那个文本节点逐字的样子，数字也照抄；句子中间有变量（数字、名字、id）时，
-用 `§` 占位，译文里同样写 `§`，捕获到的原文会被填回去。
+**怎么加词条** — 在对应页面的 `dict-*.js` 里加一条 `'英文原文': '中文'`。键必须是页面上那个文本节点逐字的样子，数字也照抄；句子中间有变量（数字、名字、id）时，用 `§` 占位，译文里同样写 `§`，捕获到的原文会被填回去。
 
-**口径** — the store→存储库、entity→实体、predicate→谓词、confidence→置信度、
-facet→分面、face cluster→人脸簇、handle→联系方式、ingest→采集、
-Full Disk Access→完全磁盘访问权限；`iKnow`、`Eighth Rank` 保留原名。
+**口径** — the store→存储库、entity→实体、predicate→谓词、confidence→置信度、facet→分面、face cluster→人脸簇、handle→联系方式、ingest→采集、Full Disk Access→完全磁盘访问权限；`iKnow`、`Eighth Rank` 保留原名。
 
-**刻意不翻** — `nm_*` 本体列名、`PS102` / `SB104` 这类谓词与类编号、bundle id、
-`lsBundleRecord:` / `ekEvent` 这类命名空间 id、令牌串、人名与公司名、应用名。
-这些是数据本身，翻了反而读不懂，所以表格里仍会看到 `cnContact`、
-`isCurrentUser` 这类英文。
+**刻意不翻** — `nm_*` 本体列名、`PS102` / `SB104` 这类谓词与类编号、bundle id、`lsBundleRecord:` / `ekEvent` 这类命名空间 id、令牌串、人名与公司名、应用名。这些是数据本身，翻了反而读不懂，所以表格里仍会看到 `cnContact`、`isCurrentUser` 这类英文。
 
-**没覆盖的口子** — 不带 token 打开时那张「Open the link from the terminal」提示页，
-以及 `server.py` 的终端输出，仍是英文。它们不在页面 UI 之内，接不进这个开关。
+**没覆盖的口子** — 不带 token 打开时那张「Open the link from the terminal」提示页，以及 `server.py` 的终端输出，仍是英文。它们不在页面 UI 之内，接不进这个开关。
 
-**想回滚** — 改动都在 `zh-cn-ui` 分支的提交里，`git revert` 即可；只想临时看英文，
-点侧边栏的 `English`，或清掉 `localStorage` 的 `iknow.lang`。
+**想回滚** — 改动都在 `zh-cn-ui` 分支的提交里，`git revert` 即可；只想临时看英文，点侧边栏的 `English`，或清掉 `localStorage` 的 `iknow.lang`。
 
 ## License
 
-Apache 2.0. See [LICENSE](LICENSE). 相对上游的修改已在上文说明，原作者版权与
-许可证未作任何改动。
+Apache 2.0. See [LICENSE](LICENSE). 相对上游的修改已在上文说明，原作者版权与许可证未作任何改动。
 
 ---
 
