@@ -330,9 +330,11 @@ export async function render(root) {
           `${full(carried.source_records)} distinct source records are still named on these rows. ` +
           `The kept score takes only ${full(carried.confidence_values.length)} values here ` +
           `(${confSummary}), and ${full(carried.mixed_confidence_sources)} of the ${full(carried.sources.length)} ingest ` +
-          `sources carr${carried.sources.length === 1 ? 'ies' : 'y'} more than one. The live layers carry ` +
-          `${full(carried.live_confidence_values)} distinct values, the highest of them ` +
-          `${carried.live_confidence_max.toFixed(2)}. ` +
+          `sources carr${carried.sources.length === 1 ? 'ies' : 'y'} more than one. ` +
+          (carried.live_confidence_max == null
+            ? 'No live confidence values are available. '
+            : `The live layers carry ${full(carried.live_confidence_values)} distinct values, the highest of them `
+              + `${carried.live_confidence_max.toFixed(2)}. `) +
           `Where an expired row matches a live row, the two confidences differ on ` +
           `${full(carried.confidence_drift_rows)} ${rowWord(carried.confidence_drift_rows)}.`,
     chart: bars(carried.sources.map(x => ({
