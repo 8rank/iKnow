@@ -462,11 +462,11 @@ def _biome():
 def _freshness():
     totals = db.query(VIEWS, """
         select count(*) as states,
-               sum(sourceUpdatedTimestamp > 0) as fired,
-               sum(sourceUpdatedTimestamp <= 0) as never,
-               sum(bookmark is not null) as bookmarks
+               count(case when sourceUpdatedTimestamp > 0 then 1 end) as fired,
+               count(case when sourceUpdatedTimestamp <= 0 then 1 end) as never,
+               count(bookmark) as bookmarks
         from sourceListenerState
-    """)[0]
+    """)
 
     by_type = db.query(VIEWS, """
         select coalesce(s.sourceType,'(source row missing)') as source_type,
@@ -522,10 +522,12 @@ def _freshness():
         r["ts"] = db.apple_time(r["ts"])
 
     sla = db.query(VIEWS, """
-        select sum(runByTimestamp > 0) as pending, max(runByTimestamp) as furthest
+        select count(case when runByTimestamp > 0 then 1 end) as pending,
+               max(runByTimestamp) as furthest
         from sourceListenerState
-    """)[0]
-    sla["furthest"] = db.apple_time(sla["furthest"])
+    """)
+    deadline = next(iter(sla), {"pending": None, "furthest": None})
+    deadline["furthest"] = db.apple_time(deadline["furthest"])
 
     source_months = db.query(VIEWS, """
         select strftime('%Y-%m', modifiedTimestamp + 978307200, 'unixepoch') as month,
@@ -533,8 +535,10 @@ def _freshness():
         from sourceState group by 1,2 order by 1,2
     """)
 
-    return {"totals": totals, "by_type": by_type, "months": months, "never": never,
-            "recent": recent, "sla": sla, "source_months": source_months,
+    return {"totals": next(iter(totals), {
+                "states": None, "fired": None, "never": None, "bookmarks": None,
+            }), "by_type": by_type, "months": months, "never": never,
+            "recent": recent, "sla": deadline, "source_months": source_months,
             "capture": db.apple_time(db.one(VIEWS,
                 "select max(modifiedTimestamp) from sourceState", default=None))}
 

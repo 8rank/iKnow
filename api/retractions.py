@@ -399,7 +399,7 @@ def handler(params):
         GRAPH,
         "select confidence, count(*) as rows from ("
         "  select confidence from stable_graph union all select confidence from event_graph"
-        ") group by 1 order by 1",
+        ") where confidence is not null group by 1 order by 1",
     )
 
     # Does the retained score say anything the provenance mask does not already?
